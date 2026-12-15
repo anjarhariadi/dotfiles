@@ -108,4 +108,7 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "workbench.colorTheme": "Dark Modern",
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.hideOnboarding": true,
+  "claudeCode.newLook": true,
 }
