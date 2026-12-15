@@ -23,14 +23,19 @@ export_panel() {
 }
 
 export_shortcuts() {
-  awk -F= '
+  # Keep only real customizations: a binding changed from a known (non-"none") default,
+  # plus app launch shortcuts under [services]. Script shortcuts (Krohnkite etc.) store
+  # "none" as default and are registered by the script itself, so they are skipped.
+  awk '
     BEGIN { OFS = "\t" }
-    /^\[/ { g = $0; gsub(/^\[|\]$/, "", g); next }
+    /^\[/ { g = $0; gsub(/^\[|\]$/, "", g); gsub(/\]\[/, ">", g); next }
     {
       p = index($0, "=")
       if (!p) next
       k = substr($0, 1, p - 1)
       v = substr($0, p + 1)
+      if (g ~ /^services>/) { if (v != "" && v != "none") print g, k, v; next }
+      if (v ~ /,none,[^,]*$/) next
       n = split(v, a, ",")
       if (n >= 2 && a[1] != a[2]) print g, k, v
     }
